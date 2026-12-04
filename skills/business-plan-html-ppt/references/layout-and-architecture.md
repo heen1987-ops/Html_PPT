@@ -31,4 +31,3 @@
 - 인라인 SVG는 브라우저 화면과 PDF에서 문자·연결선이 겹치지 않는지 확인한다. 제목과 SVG 설명을 함께 제공한다.
 
 [세 가지 아키텍처 HTML 예제](../templates/architecture.html)
-
