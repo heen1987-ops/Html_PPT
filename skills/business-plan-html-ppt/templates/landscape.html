@@ -54,15 +54,22 @@ body{word-break:keep-all;overflow-wrap:break-word}
 @media print{.slide:last-child{page-break-after:auto;break-after:auto}}
 
 
-.slide .body.service-compare-demo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:28px}
-.service-phase-demo{border:1px solid var(--line);border-radius:7px;overflow:hidden;min-width:0;background:var(--card)}
-.service-phase-demo h3{margin:0;padding:16px 22px;background:#49627a;color:#fff;font-size:29px}
-.service-phase-demo:nth-child(2) h3{background:#075db4}
-.service-phase-demo:nth-child(3) h3{background:#1b686c}
-.service-phase-demo dl{display:grid;grid-template-columns:92px minmax(0,1fr);padding:24px;gap:20px 9px;font-size:29px}
-.service-phase-demo dt{font-weight:760;color:var(--primary)}
-.service-phase-demo dd{line-height:1.32}
-
+.slide .body.service-matrix-demo{display:block}
+.service-matrix-demo .service-matrix-panel{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.service-matrix-demo table{table-layout:fixed;border-radius:0;font-size:26px;line-height:1.38}
+.service-matrix-demo .matrix-before{width:25%}.service-matrix-demo .matrix-method{width:22%}.service-matrix-demo .matrix-function{width:14%}.service-matrix-demo .matrix-after{width:22%}.service-matrix-demo .matrix-output{width:17%}
+.service-matrix-demo th,.service-matrix-demo td{border-right:1px solid var(--line);padding:18px 20px;vertical-align:middle}
+.service-matrix-demo tr>:last-child{border-right:0}
+.service-matrix-demo thead th span{display:block;font-size:19px;font-weight:500;color:#e3edfa}
+.service-matrix-demo thead th:nth-child(2),.service-matrix-demo thead th:nth-child(3){background:#075092}
+.service-matrix-demo thead th:nth-child(4){background:#1b5960}
+.service-matrix-demo tbody th{font-weight:540;background:#eef3f8;color:var(--ink);border-bottom:1px solid var(--line)}
+.service-matrix-demo tbody th div{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px}
+.service-matrix-demo tbody th div+div{margin-top:9px}
+.service-matrix-demo tbody th div span{color:#214560;font-size:19px;font-weight:760}
+.service-matrix-demo tbody td:nth-child(3){font-weight:730}
+.service-matrix-demo tbody td:nth-child(4){background:#edf6f6}
+.service-matrix-demo tbody td:nth-child(5){background:#f1f5fb}
 </style>
 </head>
 <body>
@@ -136,10 +143,8 @@ body{word-break:keep-all;overflow-wrap:break-word}
 <section class="slide">
   <h2>제출 자료의 오류와 정정 결과를 한 흐름에서 확인한다</h2>
   <p class="sub">서비스 1 · 제출 자료 품질검증</p>
-  <div class="body service-compare-demo">
-    <section class="service-phase-demo"><h3>AS-IS · 기존 업무와 한계</h3><dl><dt>현재</dt><dd>부서별 파일을 수동으로 확인</dd><dt>한계</dt><dd>지연·정정 현황을 별도 집계</dd></dl></section>
-    <section class="service-phase-demo"><h3>방법 · 처리 규칙과 기술</h3><dl><dt>접수</dt><dd>제출ID·기관·기간 기준으로 등록</dd><dt>검사</dt><dd>형식과 중복 확인 후 정정본 연결</dd></dl></section>
-    <section class="service-phase-demo"><h3>TO-BE · 개선 업무와 결과</h3><dl><dt>업무</dt><dd>담당자가 한 화면에서 오류를 추적</dd><dt>산출물</dt><dd>유효 건수, 오류표, 정정 이력</dd></dl></section>
+  <div class="body service-matrix-demo">
+    <div class="service-matrix-panel"><table class="service-matrix" aria-label="서비스 단위 개선 대응표"><colgroup><col class="matrix-before"><col class="matrix-method"><col class="matrix-function"><col class="matrix-after"><col class="matrix-output"></colgroup><thead><tr><th scope="col"><b>AS-IS</b><span>기존 업무와 문제</span></th><th scope="col"><b>적용 방법</b><span>처리 기준·기술</span></th><th scope="col"><b>제공 기능</b></th><th scope="col"><b>TO-BE</b><span>개선 결과</span></th><th scope="col"><b>산출물</b></th></tr></thead><tbody><tr><th scope="row"><div><span>기존</span>부서별 제출 파일을 수동으로 접수.</div><div><span>문제</span>접수 기록이 분산돼 지연 여부를 즉시 확인하기 어려움.</div></th><td>제출ID·기관·기간으로 등록하고 예정 건과 대조.</td><td>제출·지연 조회</td><td>담당자가 부서별 미제출과 지연을 확인.</td><td>접수대장 · 지연 목록</td></tr><tr><th scope="row"><div><span>기존</span>담당자가 수동으로 필드를 확인.</div><div><span>문제</span>필수값 누락이나 중복을 일관되게 검사하기 어려움.</div></th><td>스키마의 필수 필드와 식별자로 형식·중복 검사.</td><td>자료 검사 · 오류 분리</td><td>정상 건만 다음 처리로 전달하고 오류 사유를 확인.</td><td>유효 레코드 · 오류표</td></tr><tr><th scope="row"><div><span>기존</span>정정 파일을 별도로 보관.</div><div><span>문제</span>정정본이 어떤 원본을 바꾸었는지 확인하기 어려움.</div></th><td>원본 제출ID를 참조해 정정본을 연결하고 재검사.</td><td>정정본 추적 · 재검사</td><td>담당자가 정정 전후 값과 반영 결과를 대조.</td><td>정정 이력 · 재검사 결과</td></tr></tbody></table></div>
   </div>
   <div class="pn">6</div>
 </section>
