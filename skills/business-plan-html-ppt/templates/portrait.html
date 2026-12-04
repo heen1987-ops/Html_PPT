@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>사업기획서 (세로형)</title>
 <style>
+@font-face{font-family:Pretendard;src:url("../assets/PretendardVariable.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:block}
 :root{--primary:#12285a;--accent:#e8590c;--ink:#1c2333;--muted:#6b7385;--bg:#ffffff;--soft:#f4f6fa;--line:#dde2ec;--W:1080px;--H:1528px}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#d9deea;font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;color:var(--ink)}
@@ -39,6 +40,16 @@ td{padding:14px 18px;border-bottom:1px solid var(--line)}
   .slide{margin:0;page-break-after:always}
   #hint{display:none}
 }
+
+body{word-break:keep-all;overflow-wrap:break-word}
+
+.body .card{border-radius:6px;border-left:6px solid var(--primary)}
+.body .row{align-items:stretch}
+.slide .body.architecture{display:grid;place-items:center;align-content:center}
+.architecture .arch-figure{width:100%;margin:0}
+.architecture svg{display:block;width:100%;height:auto}
+@media print{.slide:last-child{page-break-after:auto;break-after:auto}}
+
 </style>
 </head>
 <body>

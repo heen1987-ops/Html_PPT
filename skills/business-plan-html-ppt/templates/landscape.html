@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>사업기획서 (가로형)</title>
 <style>
+@font-face{font-family:Pretendard;src:url("../assets/PretendardVariable.woff2") format("woff2");font-style:normal;font-weight:100 900;font-display:block}
 :root{--primary:#12285a;--accent:#e8590c;--ink:#1c2333;--muted:#6b7385;--bg:#f4f6fa;--card:#fff;--line:#dde2ec}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#0d1426;font-family:'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif;color:var(--ink)}
@@ -42,6 +43,16 @@ td{padding:16px 22px;border-bottom:1px solid var(--line)}
   .slide{display:flex!important;position:relative;height:1080px;page-break-after:always}
   #hint{display:none}
 }
+
+body{word-break:keep-all;overflow-wrap:break-word}
+.slide .body{align-items:flex-start}
+.body .card{border-radius:6px;border-left:6px solid var(--primary)}
+.body .row{align-items:stretch}
+.slide .body.architecture{display:grid;place-items:center;align-content:center}
+.architecture .arch-figure{width:100%;margin:0}
+.architecture svg{display:block;width:100%;height:auto}
+@media print{.slide:last-child{page-break-after:auto;break-after:auto}}
+
 </style>
 </head>
 <body>
@@ -127,7 +138,7 @@ td{padding:16px 22px;border-bottom:1px solid var(--line)}
     else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
     else if(e.key==='p'||e.key==='P')print();
   });
-  deck.addEventListener('click',function(e){show(e.clientX>innerWidth/2?i+1:i-1)});
+  deck.addEventListener('click',function(e){if(e.target.closest('a,button'))return;show(e.clientX>innerWidth/2?i+1:i-1)});
   show((parseInt(location.hash.slice(1))||1)-1);
 })();
 </script>
