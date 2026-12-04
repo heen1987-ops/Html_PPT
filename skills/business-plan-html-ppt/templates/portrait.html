@@ -126,7 +126,18 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .service-diagram .dg-level-code{fill:#325e8a;font-size:var(--diagram-code,17px);font-weight:760}
 .service-diagram .dg-divider{stroke:#d2dce9;stroke-width:1}
 .service-diagram .dg-list{fill:#f8fbff;stroke:#b6cade;stroke-width:1.2}
-@media print{.plan-detail,.service-matrix,.service-diagram{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* Heading and callouts for reading-first proposal pages. */
+.proposal-frame{--proposal-navy:#1e398d;--proposal-blue:#1f6fc5;--proposal-sky:#26aade;--proposal-pale:#f1f5fb;--proposal-rule:#b5c4dc}
+.proposal-frame .proposal-heading{position:relative;margin:0 0 13px;padding:0 0 12px 18px}
+.proposal-frame .proposal-heading::before{content:"";position:absolute;inset:0 auto 12px 0;width:8px;background:var(--proposal-navy)}
+.proposal-frame .proposal-heading::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,var(--proposal-navy),var(--proposal-sky))}
+.proposal-frame .proposal-project{color:#4a5968;font-size:var(--proposal-kicker,17px);font-weight:560;line-height:1.2;margin:0 0 5px}
+.proposal-frame .proposal-heading :is(h1,h2){font-size:var(--proposal-title,38px);font-weight:810;letter-spacing:-.038em;line-height:1.14;margin:0;color:#252b35}
+.proposal-frame .proposal-lead{background:var(--proposal-pale);border-inline-start:4px solid var(--proposal-navy);color:var(--proposal-navy);padding:8px 10px;margin:0 0 14px;font-size:var(--proposal-lead-size,21px);font-weight:755;line-height:1.35}
+.proposal-frame .proposal-band{display:flex;align-items:center;gap:8px;border-radius:999px;background:linear-gradient(90deg,var(--proposal-navy),#1b7fa8);color:#fff;padding:6px 14px;margin:0 0 8px;font-size:var(--proposal-band-size,22px);font-weight:770;line-height:1.25}
+.proposal-frame .proposal-rule{border-top:1px solid var(--proposal-rule)}
+
+@media print{.plan-detail,.service-matrix,.service-diagram,.proposal-frame{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
 @media screen and (max-width:1080px){body{overflow-x:clip}#deck{transform-origin:top left}}
 @media print{.slide:last-child{page-break-after:auto;break-after:auto}}
@@ -208,9 +219,12 @@ body{word-break:keep-all;overflow-wrap:break-word}
 </section>
 
 <!-- 5. 서비스별 개선안. 서비스마다 행 그룹 하나, 현행 문제마다 행 하나를 사용합니다. -->
-<section class="slide" aria-labelledby="application-improvement-title">
-  <h2 id="application-improvement-title">서비스별 업무 개선 대응표</h2>
-  <div class="sub">신청·접수·심사를 구성하는 서비스별 현행 문제와 제공 결과</div>
+<section class="slide proposal-frame" aria-labelledby="application-improvement-title">
+  <header class="proposal-heading">
+    <p class="proposal-project">사업계획서</p>
+    <h2 id="application-improvement-title">서비스별 업무 개선 대응표</h2>
+  </header>
+  <p class="proposal-lead">신청·접수·심사를 구성하는 서비스별 현행 문제와 제공 결과</p>
   <div class="body">
     <table class="service-matrix matrix-cards" aria-label="신청·접수·심사 서비스의 업무 개선 대응표">
       <colgroup><col><col><col></colgroup>
@@ -245,15 +259,19 @@ body{word-break:keep-all;overflow-wrap:break-word}
         </tr>
       </tbody>
     </table>
-    <p class="unconfirmed">착수 확인 항목 · 기존 접수번호 제공 범위</p>
+    <h3 class="proposal-band">착수 확인 항목</h3>
+    <p class="unconfirmed">기존 접수번호 제공 범위</p>
   </div>
   <div class="pn">5</div>
 </section>
 
 <!-- 6. 서비스 아키텍처. 같은 도식에 기능·기술의 관계와 인계 자료를 그립니다. -->
-<section class="slide service-diagram" aria-labelledby="service-architecture-title">
-  <h2 id="service-architecture-title">서비스 아키텍처</h2>
-  <div class="sub">업무영역·서비스·제공 기능의 계층과 신청자료의 검증·심사 인계 경로</div>
+<section class="slide service-diagram proposal-frame" aria-labelledby="service-architecture-title">
+  <header class="proposal-heading">
+    <p class="proposal-project">사업계획서</p>
+    <h2 id="service-architecture-title">서비스 아키텍처</h2>
+  </header>
+  <p class="proposal-lead">업무영역·서비스·제공 기능의 계층과 신청자료의 검증·심사 인계 경로</p>
   <div class="body architecture">
     <figure class="arch-figure">
       <svg viewBox="0 0 920 868" role="img" aria-labelledby="service-flow-title service-flow-desc">
