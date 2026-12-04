@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="corporate">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -70,101 +70,273 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .service-matrix-demo tbody td:nth-child(3){font-weight:730}
 .service-matrix-demo tbody td:nth-child(4){background:#edf6f6}
 .service-matrix-demo tbody td:nth-child(5){background:#f1f5fb}
+
+/* === design-system v2: 테마 4종 (html[data-theme]) · T키로 순환 ===
+   corporate: make-slide Corporate · swiss: getdeck/Swiss IKB · editorial: 종이·잉크 · dark: 야간 발표 */
+html[data-theme=swiss]{--primary:#1f2be0;--accent:#1f2be0;--ink:#0a0a0a;--muted:#555;--bg:#ffffff;--card:#fff;--soft:#f3f3f3;--line:#d6d6d6;--hero:#1f2be0}
+html[data-theme=editorial]{--primary:#1a1a1a;--accent:#b53d2a;--ink:#1a1a1a;--muted:#6b6455;--bg:#f0ebde;--card:#f8f4ea;--soft:#f8f4ea;--line:#d4cfbf;--hero:#1a1a1a}
+html[data-theme=dark]{--primary:#e8eefc;--accent:#2dd4bf;--ink:#e8eefc;--muted:#97a3bd;--bg:#0f1117;--card:#171a23;--soft:#171a23;--line:#2a3042;--hero:#0b0d13}
+html[data-theme=editorial] .slide h2,html[data-theme=editorial] .cover h1{font-family:'Noto Serif KR','Batang',serif}
+html[data-theme=dark] th,html[data-theme=editorial] th{color:#fff}
+html[data-theme=editorial] th{background:#1a1a1a}
+html[data-theme=dark] th{background:#222839}
+html[data-theme=swiss] .slide h2{letter-spacing:-.02em}
+:root{--hero:var(--primary)}
+.cover{background:var(--hero)}
+
+/* === 공통 컴포넌트 === */
+.eyebrow{font-size:.62em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.3em}
+.chip{display:inline-block;padding:.12em .7em;border-radius:99px;background:var(--accent);color:#fff;font-size:.62em;font-weight:700;vertical-align:middle}
+.cols{display:flex;gap:.9em;width:100%}.cols>*{flex:1}
+.num{font-weight:800;color:var(--accent);font-size:1.5em;line-height:1}
+.divider{background:var(--hero)!important;color:#fff;justify-content:center}
+.divider h2{color:#fff;font-size:1.9em;margin:0}.divider .sub{color:#ffffffb0;border:0}
+.divider .big{font-size:7em;font-weight:800;color:var(--accent);line-height:1}
+.toc ol{list-style:none;counter-reset:t;display:grid;gap:.5em;width:100%}
+.toc li{counter-increment:t;display:flex;gap:.8em;align-items:baseline;padding:.45em 0;border-bottom:1px solid var(--line);font-weight:600}
+.toc li::before{content:counter(t,decimal-leading-zero);font-weight:800;color:var(--accent);min-width:2.2em}
+.toc li small{margin-left:auto;font-weight:400;color:var(--muted);font-size:.7em}
+.stat{width:100%;display:flex;flex-direction:column;justify-content:center;gap:.2em}
+.stat .v{font-size:5.2em;font-weight:800;color:var(--accent);line-height:1;letter-spacing:-.03em}
+.stat .l{font-size:1.1em;font-weight:600}
+.stat .c{color:var(--muted);font-size:.8em}
+.tam{position:relative;width:100%;min-height:15em;display:flex;align-items:center;gap:2em}
+.tam .rings{position:relative;width:15em;height:15em;flex:none}
+.tam .rings i{position:absolute;border-radius:50%;left:50%;bottom:0;transform:translateX(-50%);border:2px solid var(--accent)}
+.tam .rings i:nth-child(1){width:100%;height:100%;background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.tam .rings i:nth-child(2){width:68%;height:68%;background:color-mix(in srgb,var(--accent) 28%,transparent)}
+.tam .rings i:nth-child(3){width:36%;height:36%;background:var(--accent)}
+.tam ul{list-style:none;display:grid;gap:.7em}.tam li b{display:block;color:var(--accent);font-size:1.15em}
+.tam li span{color:var(--muted);font-size:.8em}
+.chart{width:100%;display:flex;align-items:flex-end;gap:.9em;height:13em;border-bottom:3px solid var(--ink)}
+.chart .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.25em;height:100%}
+.chart .b i{display:block;width:100%;background:var(--accent);border-radius:4px 4px 0 0}
+.chart .b b{font-size:.85em}.chart .b em{font-style:normal;font-size:.7em;color:var(--muted);position:absolute;margin-bottom:-1.7em}
+.chart.x .b:nth-child(odd) i{opacity:.55}
+.axis{display:flex;gap:.9em;width:100%;margin-top:.4em;color:var(--muted);font-size:.75em}.axis span{flex:1;text-align:center}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:.9em;width:100%}
+.team .p{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1em;border-top:5px solid var(--accent)}
+.team .p b{display:block;font-size:1.1em}.team .p span{color:var(--muted);font-size:.8em}
+.team .av{width:2.6em;height:2.6em;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:.5em}
+.risk td:first-child{font-weight:700}.risk .lv{display:inline-block;padding:.05em .6em;border-radius:99px;font-size:.75em;font-weight:700;color:#fff}
+.risk .hi{background:#d6336c}.risk .md{background:#e8890c}.risk .lo{background:#2f9e6e}
+.ask{width:100%;display:grid;grid-template-columns:1.1fr 1fr;gap:1.2em;align-items:stretch}
+.ask .amt{background:var(--hero);color:#fff;border-radius:6px;padding:1.2em;display:flex;flex-direction:column;justify-content:center}
+.ask .amt .v{font-size:3.6em;font-weight:800;line-height:1.05;color:var(--accent);filter:brightness(1.3)}
+.use{display:grid;gap:.5em}.use div{display:flex;align-items:center;gap:.6em}.use i{display:block;height:.8em;background:var(--accent);border-radius:3px}
+.use span{font-size:.8em;white-space:nowrap}
+.pill-flow{display:flex;align-items:center;gap:.5em;width:100%}
+.pill-flow .s{flex:1;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);padding:.8em;border-radius:6px}
+.pill-flow .s b{display:block;color:var(--primary)}.pill-flow .a{color:var(--accent);font-size:1.4em;font-weight:800}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.slide.active .reveal,.reveal.on{opacity:1;transform:none}
+.slide.active .reveal:nth-child(2){transition-delay:.08s}.slide.active .reveal:nth-child(3){transition-delay:.16s}.slide.active .reveal:nth-child(4){transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media print{.reveal{opacity:1!important;transform:none!important}.notes,#ovl,#prog{display:none!important}}
+.notes{display:none}
+#prog{position:fixed;left:0;top:0;height:5px;background:var(--accent);width:0;z-index:5;transition:width .25s}
+#ovl{position:fixed;inset:0;background:#000d;display:none;overflow:auto;padding:30px;z-index:9;grid-template-columns:repeat(4,1fr);gap:16px;align-content:start}
+#ovl.on{display:grid}#ovl button{all:unset;cursor:pointer;background:#fff;color:#111;padding:14px;border-radius:6px;font:600 15px/1.4 sans-serif;min-height:80px}
+#ovl button b{color:#e8590c;margin-right:6px}
+#npanel{position:fixed;left:0;right:0;bottom:0;background:#000e;color:#fff;font:20px/1.6 sans-serif;padding:16px 28px;display:none;z-index:8;max-height:30vh;overflow:auto}
+#npanel.on{display:block}
+
+/* landscape scale */
+.slide{font-size:32px}.eyebrow{font-size:22px}
+.slide .body{font-size:32px}.stat .v{font-size:170px}.tam .rings{width:440px;height:440px}
+.toc ol{grid-template-columns:1fr 1fr;column-gap:80px;font-size:34px}
+.cols .card h3{font-size:34px}.chart{height:420px}.risk table{font-size:26px}
+.divider h2{font-size:92px}.divider .big{font-size:220px}
+/* 내용 높이에 맞춘 세로 중앙 배치와 확대 */
+.slide .body:has(>.team),.slide .body:has(>.ask),.slide .body:has(>.tam),.slide .body:has(>.timeline),.slide .body:has(>.stat),.slide .body:has(>.risk),.slide .body:has(>table){align-items:center}
+.slide .body:has(>table){display:flex!important}
+.cols .card{padding:48px 48px;min-height:260px}.cols .card h3{font-size:40px;margin-bottom:18px}
+.pill-flow .s{padding:36px 40px;font-size:34px}.pill-flow .s b{font-size:40px;margin-bottom:8px}
+.team .p{padding:48px 44px;font-size:34px}.team .p b{font-size:42px}.team .av{width:110px;height:110px;font-size:48px;margin-bottom:24px}
+.ask{font-size:34px}.use span{font-size:30px}.use i{height:34px}.use{gap:26px;align-content:center}
+.timeline .step{font-size:36px;padding-top:12px}.timeline .step b{font-size:52px}
+.tam{gap:90px;justify-content:center}.tam ul{gap:36px;font-size:36px}
+.slide .body.risk table,.slide .body>table{font-size:32px}td,th{padding-top:24px;padding-bottom:24px}
+.chart{height:480px}.chart .b b{font-size:34px}.axis{font-size:26px}
+.body .card .kpi{font-size:110px}
 </style>
 </head>
 <body>
 <div id="stage"><div id="deck">
 
-<!-- 1. 표지 -->
-<section class="slide cover active">
+<section class="slide cover active" data-title="표지">
   <div class="tag">BUSINESS PLAN 2027</div>
   <h1>프로젝트명을<br>입력하세요</h1>
   <p>한 줄 가치 제안 · 작성자 · 2026.12</p>
-  <div class="pn">1</div>
+  <div class="pn"></div>
+  <aside class="notes">[발표 메모] 30초: 무엇을 하는 프로젝트인지 한 문장. 청중이 결정해야 할 사항을 먼저 예고한다.</aside>
 </section>
 
-<!-- 2. 요약 -->
-<section class="slide">
-  <h2>문제를 풀어 연 OO억 시장을 만든다</h2>
-  <div class="sub">Executive Summary</div>
+<section class="slide toc" data-title="목차">
+  <div class="eyebrow">CONTENTS</div><h2>오늘 결정할 세 가지를 순서대로 다룬다</h2>
+  <div class="sub">목차</div>
+  <div class="body"><ol class="reveal">
+    <li>요약 · 결정 요청<small>2p</small></li><li>문제와 기회<small>3-4p</small></li>
+    <li>솔루션<small>5p</small></li><li>시장 규모<small>6p</small></li>
+    <li>사업 모델<small>7p</small></li><li>경쟁·차별화<small>8p</small></li>
+    <li>서비스별 개선 설계<small>9p</small></li><li>로드맵 · 재무<small>10-11p</small></li>
+    <li>팀 · 리스크<small>12-13p</small></li><li>요청사항<small>14p</small></li>
+  </ol></div><div class="pn"></div>
+</section>
+
+<section class="slide" data-title="요약">
+  <div class="eyebrow">EXECUTIVE SUMMARY</div><h2>문제를 풀어 연 OO억 시장을 만든다</h2>
+  <div class="sub">핵심 4칸 · 30초 요약</div>
   <div class="body">
-    <div class="card"><h3>문제</h3><ul><li>핵심 문제 한 줄</li></ul></div>
-    <div class="card"><h3>해결</h3><ul><li>솔루션 한 줄</li></ul></div>
-    <div class="card"><h3>시장</h3><ul><li>시장 규모 [확인 필요]</li></ul></div>
-    <div class="card"><h3>요청</h3><ul><li>필요한 지원/예산</li></ul></div>
-  </div>
-  <div class="pn">2</div>
+    <div class="card reveal"><h3>문제</h3><ul><li>핵심 문제 한 줄</li></ul></div>
+    <div class="card reveal"><h3>해결</h3><ul><li>솔루션 한 줄</li></ul></div>
+    <div class="card reveal"><h3>시장</h3><ul><li>시장 규모 [확인 필요]</li></ul></div>
+    <div class="card reveal"><h3>요청</h3><ul><li>필요한 지원/예산</li></ul></div>
+  </div><div class="pn"></div>
 </section>
 
-<!-- 3. KPI -->
-<section class="slide">
-  <h2>고객은 매년 OO%의 비용 부담을 겪는다</h2>
+<section class="slide divider" data-title="섹션 1">
+  <div class="big">01</div><h2>문제와 기회</h2><div class="sub">누가, 얼마나 불편한가</div><div class="pn"></div>
+</section>
+
+<section class="slide" data-title="문제 KPI">
+  <div class="eyebrow">PROBLEM</div><h2>고객은 매년 OO%의 비용 부담을 겪는다</h2>
   <div class="sub">문제 / 기회</div>
   <div class="body">
-    <div class="card"><div class="kpi">00%<small>핵심 지표 1</small></div></div>
-    <div class="card"><div class="kpi">0.0조<small>핵심 지표 2</small></div></div>
-    <div class="card"><div class="kpi">000만<small>핵심 지표 3</small></div></div>
+    <div class="card reveal"><div class="kpi">00%<small>핵심 지표 1</small></div></div>
+    <div class="card reveal"><div class="kpi">0.0조<small>핵심 지표 2</small></div></div>
+    <div class="card reveal"><div class="kpi">000만<small>핵심 지표 3</small></div></div>
   </div>
-  <div class="source">출처: [확인 필요] (기준연도)</div><div class="pn">3</div>
+  <div class="source">출처: [확인 필요] (기준연도)</div><div class="pn"></div>
 </section>
 
-<!-- 4. 비교표 -->
-<section class="slide">
-  <h2>경쟁사 대비 3가지 차별점을 갖는다</h2>
+<section class="slide" data-title="핵심 수치 한 장">
+  <div class="eyebrow">DATA HERO</div><h2>숫자 하나로 결론을 보여준다</h2>
+  <div class="sub">수치 대형 강조 · 한 장에 숫자 하나</div>
+  <div class="body"><div class="stat reveal"><div class="v">00%</div><div class="l">절감되는 비용 / 단축되는 시간</div><div class="c">측정 조건: [확인 필요] · 기준연도: [확인 필요]</div></div></div>
+  <div class="source">출처: [확인 필요]</div><div class="pn"></div>
+</section>
+
+<section class="slide" data-title="솔루션">
+  <div class="eyebrow">SOLUTION</div><h2>세 가지 핵심 기능으로 문제를 해결한다</h2>
+  <div class="sub">솔루션 · 입력에서 결과까지</div>
+  <div class="body" style="flex-direction:column;gap:40px">
+    <div class="pill-flow reveal"><div class="s"><b>입력</b>원천 자료 수집</div><span class="a">→</span><div class="s"><b>처리</b>검증·표준화</div><span class="a">→</span><div class="s"><b>결과</b>보고·의사결정</div></div>
+    <div class="cols"><div class="card reveal"><h3>기능 1</h3>사용자가 얻는 결과</div><div class="card reveal"><h3>기능 2</h3>사용자가 얻는 결과</div><div class="card reveal"><h3>기능 3</h3>사용자가 얻는 결과</div></div>
+  </div><div class="pn"></div>
+</section>
+
+<section class="slide" data-title="시장 규모">
+  <div class="eyebrow">MARKET</div><h2>확보 가능한 시장은 OO억 원이다</h2>
+  <div class="sub">TAM · SAM · SOM</div>
+  <div class="body"><div class="tam reveal"><div class="rings"><i></i><i></i><i></i></div>
+    <ul><li><b>TAM 000억</b><span>전체 시장 · 산식/출처 [확인 필요]</span></li>
+        <li><b>SAM 00억</b><span>제공 가능 시장 · 가정 [확인 필요]</span></li>
+        <li><b>SOM 0억</b><span>3년 내 확보 · 가정 [확인 필요]</span></li></ul></div></div>
+  <div class="source">공공·내부 사업은 시장 규모 대신 수혜 대상·업무량으로 대체</div><div class="pn"></div>
+</section>
+
+<section class="slide" data-title="사업 모델">
+  <div class="eyebrow">BUSINESS MODEL</div><h2>구독과 이용량으로 반복 수익을 만든다</h2>
+  <div class="sub">수익원 · 가격 · 단위경제</div>
+  <div class="body" style="flex-direction:column">
+    <div class="cols"><div class="card reveal"><h3>수익원 1</h3>과금 대상 · 방식</div><div class="card reveal"><h3>수익원 2</h3>과금 대상 · 방식</div><div class="card reveal"><h3>수익원 3</h3>과금 대상 · 방식</div></div>
+    <div class="cols"><div class="card reveal"><div class="kpi">0원<small>고객당 연 매출 (ARPA)</small></div></div><div class="card reveal"><div class="kpi">0원<small>고객 확보 비용 (CAC)</small></div></div><div class="card reveal"><div class="kpi">0개월<small>회수 기간</small></div></div></div>
+  </div><div class="source">단위경제 수치는 가정 표시 · [확인 필요]</div><div class="pn"></div>
+</section>
+
+<section class="slide" data-title="경쟁·차별화">
+  <div class="eyebrow">COMPETITION</div><h2>경쟁사 대비 3가지 차별점을 갖는다</h2>
   <div class="sub">경쟁 · 차별화</div>
-  <div class="body" style="display:block">
-    <table>
-      <tr><th>구분</th><th>우리</th><th>경쟁사 A</th><th>경쟁사 B</th></tr>
-      <tr><td>핵심 기능</td><td>✓</td><td>✓</td><td>✗</td></tr>
-      <tr><td>가격</td><td>○○</td><td>○○</td><td>○○</td></tr>
-      <tr><td>차별점</td><td>✓</td><td>✗</td><td>✗</td></tr>
-    </table>
-  </div>
-  <div class="pn">4</div>
+  <div class="body" style="display:block"><table class="reveal">
+    <tr><th>구분</th><th>우리</th><th>경쟁사 A</th><th>경쟁사 B</th></tr>
+    <tr><td>핵심 기능</td><td>✓</td><td>✓</td><td>✗</td></tr>
+    <tr><td>가격</td><td>○○</td><td>○○</td><td>○○</td></tr>
+    <tr><td>차별점</td><td>✓</td><td>✗</td><td>✗</td></tr>
+  </table></div><div class="pn"></div>
 </section>
 
-<!-- 5. 로드맵 -->
-<section class="slide">
-  <h2>12개월 안에 상용화까지 완료한다</h2>
-  <div class="sub">실행 로드맵</div>
-  <div class="body">
-    <div class="timeline">
-      <div class="step"><b>1Q</b>기획·설계</div>
-      <div class="step"><b>2Q</b>개발·검증</div>
-      <div class="step"><b>3Q</b>시범 운영</div>
-      <div class="step"><b>4Q</b>상용 출시</div>
-    </div>
-  </div>
-  <div class="pn">5</div>
-</section>
-
-
-<!-- 6. 서비스별 개선 설계 -->
 <section class="slide">
   <h2>제출 자료의 오류와 정정 결과를 한 흐름에서 확인한다</h2>
   <p class="sub">서비스 1 · 제출 자료 품질검증</p>
   <div class="body service-matrix-demo">
     <div class="service-matrix-panel"><table class="service-matrix" aria-label="서비스 단위 개선 대응표"><colgroup><col class="matrix-before"><col class="matrix-method"><col class="matrix-function"><col class="matrix-after"><col class="matrix-output"></colgroup><thead><tr><th scope="col"><b>AS-IS</b><span>기존 업무와 문제</span></th><th scope="col"><b>적용 방법</b><span>처리 기준·기술</span></th><th scope="col"><b>제공 기능</b></th><th scope="col"><b>TO-BE</b><span>개선 결과</span></th><th scope="col"><b>산출물</b></th></tr></thead><tbody><tr><th scope="row"><div><span>기존</span>부서별 제출 파일을 수동으로 접수.</div><div><span>문제</span>접수 기록이 분산돼 지연 여부를 즉시 확인하기 어려움.</div></th><td>제출ID·기관·기간으로 등록하고 예정 건과 대조.</td><td>제출·지연 조회</td><td>담당자가 부서별 미제출과 지연을 확인.</td><td>접수대장 · 지연 목록</td></tr><tr><th scope="row"><div><span>기존</span>담당자가 수동으로 필드를 확인.</div><div><span>문제</span>필수값 누락이나 중복을 일관되게 검사하기 어려움.</div></th><td>스키마의 필수 필드와 식별자로 형식·중복 검사.</td><td>자료 검사 · 오류 분리</td><td>정상 건만 다음 처리로 전달하고 오류 사유를 확인.</td><td>유효 레코드 · 오류표</td></tr><tr><th scope="row"><div><span>기존</span>정정 파일을 별도로 보관.</div><div><span>문제</span>정정본이 어떤 원본을 바꾸었는지 확인하기 어려움.</div></th><td>원본 제출ID를 참조해 정정본을 연결하고 재검사.</td><td>정정본 추적 · 재검사</td><td>담당자가 정정 전후 값과 반영 결과를 대조.</td><td>정정 이력 · 재검사 결과</td></tr></tbody></table></div>
   </div>
-  <div class="pn">6</div>
+  <div class="pn"></div>
 </section>
 
-<!-- 슬라이드는 위 블록을 복사해 추가: 시장규모, 사업모델, 재무, 팀, 리스크, 요청사항 -->
+<section class="slide" data-title="로드맵">
+  <div class="eyebrow">ROADMAP</div><h2>12개월 안에 상용화까지 완료한다</h2>
+  <div class="sub">실행 로드맵 · 분기별 마일스톤</div>
+  <div class="body"><div class="timeline reveal">
+    <div class="step"><b>1Q</b>기획·설계</div><div class="step"><b>2Q</b>개발·검증</div>
+    <div class="step"><b>3Q</b>시범 운영</div><div class="step"><b>4Q</b>상용 출시</div>
+  </div></div><div class="pn"></div>
+</section>
 
+<section class="slide" data-title="재무 계획">
+  <div class="eyebrow">FINANCIALS</div><h2>3년차에 손익분기를 달성한다</h2>
+  <div class="sub">3개년 매출 · 비용 (단위: 억 원 · 가정 [확인 필요])</div>
+  <div class="body" style="flex-direction:column;justify-content:center">
+    <div class="chart reveal"><div class="b"><b>0</b><i style="height:30%"></i></div><div class="b"><b>0</b><i style="height:20%;opacity:.45"></i></div><div class="b"><b>0</b><i style="height:55%"></i></div><div class="b"><b>0</b><i style="height:45%;opacity:.45"></i></div><div class="b"><b>0</b><i style="height:90%"></i></div><div class="b"><b>0</b><i style="height:60%;opacity:.45"></i></div></div>
+    <div class="axis"><span>1년차 매출</span><span>1년차 비용</span><span>2년차 매출</span><span>2년차 비용</span><span>3년차 매출</span><span>3년차 비용</span></div>
+  </div><div class="source">진한 막대 = 매출, 옅은 막대 = 비용</div><div class="pn"></div>
+</section>
+
+<section class="slide" data-title="팀">
+  <div class="eyebrow">TEAM</div><h2>실행에 필요한 역량을 갖춘 팀이다</h2>
+  <div class="sub">역할 · 핵심 경력</div>
+  <div class="body"><div class="team reveal">
+    <div class="p"><div class="av">A</div><b>이름 · 역할</b><span>핵심 경력 한 줄</span></div>
+    <div class="p"><div class="av">B</div><b>이름 · 역할</b><span>핵심 경력 한 줄</span></div>
+    <div class="p"><div class="av">C</div><b>이름 · 역할</b><span>핵심 경력 한 줄</span></div>
+  </div></div><div class="pn"></div>
+</section>
+
+<section class="slide" data-title="리스크">
+  <div class="eyebrow">RISK</div><h2>주요 위험 세 가지는 사전 대응책이 있다</h2>
+  <div class="sub">리스크 · 영향도 · 대응</div>
+  <div class="body risk" style="display:block"><table class="reveal">
+    <tr><th style="width:26%">리스크</th><th style="width:14%">영향</th><th>대응</th></tr>
+    <tr><td>리스크 1</td><td><span class="lv hi">높음</span></td><td>대응 방안 · 담당 · 시점</td></tr>
+    <tr><td>리스크 2</td><td><span class="lv md">중간</span></td><td>대응 방안 · 담당 · 시점</td></tr>
+    <tr><td>리스크 3</td><td><span class="lv lo">낮음</span></td><td>대응 방안 · 담당 · 시점</td></tr>
+  </table></div><div class="pn"></div>
+</section>
+
+<section class="slide" data-title="요청사항">
+  <div class="eyebrow">THE ASK</div><h2>오늘 OO억 원 승인이 필요하다</h2>
+  <div class="sub">요청 · 사용처 · 결정 기한</div>
+  <div class="body"><div class="ask reveal">
+    <div class="amt"><div>요청 금액 · 결정 사항</div><div class="v">00억</div><div>결정 기한: [확인 필요]</div></div>
+    <div class="use"><div><span>개발</span><i style="width:60%"></i></div><div><span>운영</span><i style="width:25%"></i></div><div><span>마케팅</span><i style="width:15%"></i></div></div>
+  </div></div><div class="pn"></div>
+</section>
 </div></div>
-<div id="hint">← → 이동 · F 전체화면 · P 인쇄</div>
+<div id="hint">T 테마 · O 개요 · N 발표 메모 · ← → 이동 · F 전체화면 · P 인쇄</div>
+<div id="prog"></div><div id="ovl"></div><div id="npanel"></div>
 <script>
 (function(){
-  var deck=document.getElementById('deck'),slides=[].slice.call(document.querySelectorAll('.slide')),i=0;
+  var deck=document.getElementById('deck'),slides=[].slice.call(document.querySelectorAll('.slide')),i=0,
+      themes=['corporate','swiss','editorial','dark'],prog=document.getElementById('prog'),ovl=document.getElementById('ovl'),np=document.getElementById('npanel'),root=document.documentElement;
+  slides.forEach(function(s,k){var p=s.querySelector('.pn');if(p)p.textContent=(k+1)+' / '+slides.length;});
+  var saved=localStorage.getItem('bp-theme');if(saved&&themes.indexOf(saved)>-1)root.dataset.theme=saved;
   function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);deck.style.transform='scale('+s+')';}
-  function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(s,k){s.classList.toggle('active',k===i)});location.hash=i+1;}
+  function note(){var n=slides[i].querySelector('.notes');np.textContent=n?n.textContent:'(메모 없음)';}
+  function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(s,k){s.classList.toggle('active',k===i)});
+    prog.style.width=((i+1)/slides.length*100)+'%';location.hash=i+1;note();}
+  slides.forEach(function(s,k){var b=document.createElement('button');b.innerHTML='<b>'+(k+1)+'</b>'+(s.dataset.title||'슬라이드');b.onclick=function(){ovl.classList.remove('on');show(k)};ovl.appendChild(b);});
   addEventListener('resize',fit);fit();
   addEventListener('keydown',function(e){
+    if(e.key==='Escape')ovl.classList.remove('on');
     if(['ArrowRight','PageDown',' '].indexOf(e.key)>-1)show(i+1);
     else if(['ArrowLeft','PageUp'].indexOf(e.key)>-1)show(i-1);
     else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
     else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
     else if(e.key==='p'||e.key==='P')print();
+    else if(e.key==='t'||e.key==='T'){var t=themes[(themes.indexOf(root.dataset.theme)+1)%themes.length];root.dataset.theme=t;localStorage.setItem('bp-theme',t);}
+    else if(e.key==='o'||e.key==='O')ovl.classList.toggle('on');
+    else if(e.key==='n'||e.key==='N')np.classList.toggle('on');
   });
   deck.addEventListener('click',function(e){if(e.target.closest('a,button'))return;show(e.clientX>innerWidth/2?i+1:i-1)});
   show((parseInt(location.hash.slice(1))||1)-1);

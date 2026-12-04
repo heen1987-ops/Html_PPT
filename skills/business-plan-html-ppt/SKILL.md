@@ -25,6 +25,13 @@ description: 사업기획서·사업계획서·공공 제안서·IR을 단일 HT
 - [아키텍처 예제](templates/architecture.html)는 세 종류의 도식을 분리하는 시작점이다. 전체 시스템은 계층·경계와 방향을, 서비스는 **서비스 → 제공 기능 → 적용 기술**과 서비스 간 자료 인계를 한 도식에, 데이터는 원천에서 수신·정제·저장·활용으로 이어지는 흐름을 그린다. DB 저장소 전체를 원통으로 표시한다. 서비스 계층은 **L1 업무영역 → L2 서비스 → L3 제공 기능**으로 명시한다. 적용 기술의 상세도는 사용자 지정 범위를 따른다. 세로형 기획안에서는 [서비스 도식 예제](templates/portrait.html#service-architecture-title)와 [서비스별 대응표 예제](templates/portrait.html#application-improvement-title)를 각각 복사해 쓴다.
 - 템플릿의 Pretendard는 [동봉 글꼴](assets/PretendardVariable.woff2)을 사용한다. 독립 HTML을 전달할 때는 [글꼴 내장 스크립트](scripts/embed_pretendard.py)를 실행하고 브라우저가 내장 글꼴을 로드하는지 확인한다.
 
+## 디자인 시스템과 공개 스킬 활용
+
+- 작성 전에 세 가지를 확인한다: ① 청중과 분량(가로 10~16장 기준) ② 테마(`corporate`·`swiss`·`editorial`·`dark`, 모르면 2~3개 추천) ③ 시작점(가로형·세로형·아키텍처 템플릿). 사용자가 이미 지정했으면 묻지 않는다.
+- 테마·컴포넌트·조작키·서사 호는 [디자인 시스템 기준](references/design-system.md)을 따른다. 템플릿의 슬라이드 유형(목차, 챕터 막, 핵심 수치, TAM/SAM/SOM, 사업 모델, 재무 막대, 팀, 리스크, 요청)에서 필요한 것만 남긴다.
+- 발표용은 각 장 `<aside class="notes">`에 발표 메모를 쓴다. 고급 발표자 모드·WebGL 배경·다양한 테마가 필요하면 `.agents/skills/html-ppt`(MIT), `.agents/skills/guizang-ppt-skill`(AGPL-3.0)을 열어 쓰되, 두 스킬의 코드·문구를 이 스킬의 템플릿에 복사하지 않는다.
+- 사업기획 규칙(결정 요청 우선, AS-IS→TO-BE 대응표, 세 가지 아키텍처, `[확인 필요]` 표기)은 어느 테마에서도 유지한다.
+
 ## 결과 확인
 
 1. 표지·본문·도식을 실제 브라우저에서 확인한다. 모든 글자가 들어가는지, 큰 여백이나 내용 없는 카드가 있는지, 화살표가 끝점에 닿는지 본다.

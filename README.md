@@ -8,6 +8,10 @@
 - [16:9 발표 템플릿](skills/business-plan-html-ppt/templates/landscape.html)과 [세로형 인쇄 템플릿](skills/business-plan-html-ppt/templates/portrait.html)
 - [전체·서비스·데이터 아키텍처 예제](skills/business-plan-html-ppt/templates/architecture.html)와 [레이아웃·도식 규칙](skills/business-plan-html-ppt/references/layout-and-architecture.md)
 
+- [디자인 시스템 기준](skills/business-plan-html-ppt/references/design-system.md): 테마 4종(corporate·swiss·editorial·dark), 슬라이드 유형 16종, 공개 스킬(html-ppt·guizang-ppt-skill)·make-slide·getdeck·ECC 반영 대응표
+
+가로형 조작키: `T` 테마 · `O` 개요 · `N` 발표 메모 · `← →` 이동 · `F` 전체화면 · `P` 인쇄. 세로형은 `T`로 테마를 바꿉니다.
+
 템플릿은 동봉된 Pretendard로 열립니다. 독립 HTML을 전달할 때는 [글꼴 내장 스크립트](skills/business-plan-html-ppt/scripts/embed_pretendard.py)를 사용합니다. 가로형은 방향키 이동, `F` 전체화면, `P` 인쇄를 지원합니다.
 
 ## 공개 HTML 프레젠테이션 스킬
