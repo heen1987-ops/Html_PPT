@@ -1,0 +1,6 @@
+[submodule "html-ppt"]
+	path = .agents/skills/html-ppt
+	url = https://github.com/lewislulu/html-ppt-skill.git
+[submodule "guizang-ppt-skill"]
+	path = .agents/skills/guizang-ppt-skill
+	url = https://github.com/op7418/guizang-ppt-skill.git
