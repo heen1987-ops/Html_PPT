@@ -77,24 +77,55 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .service-matrix dt{font-weight:760}
 .service-matrix .issue-evidence{display:block;margin-top:3px;color:var(--muted);font-size:20px}
 .service-matrix .unconfirmed{color:#4e6077}
+.service-matrix.matrix-cards{
+  border:0;border-collapse:separate;
+  border-spacing:var(--matrix-column-gap,18px) var(--matrix-row-gap,8px);
+}
+.matrix-cards th,.matrix-cards td{border:0;border-radius:var(--matrix-radius,7px)}
+.service-matrix.matrix-cards thead th{color:#fff}
+.matrix-cards thead small{font-size:.75em;margin-left:.25em}
+.matrix-cards tbody td{position:relative;vertical-align:middle;padding:var(--matrix-cell-padding,13px 14px)}
+.matrix-cards tbody .matrix-stage:nth-child(1){border:1px solid #d5dbe2;background:#f0f2f4}
+.matrix-cards tbody .matrix-stage:nth-child(2){border:1px solid #a8d7bf;background:#edf7f0}
+.matrix-cards tbody .matrix-stage:nth-child(3){border:1px solid #afcbe9;background:#e5f0fd}
+.matrix-cards .matrix-stage:not(:last-child)::after{
+  content:"";position:absolute;top:50%;right:calc(var(--matrix-column-gap,18px) * -.71);
+  transform:translateY(-50%);border-block:var(--matrix-arrow-size,5px) solid transparent;
+  border-left:calc(var(--matrix-arrow-size,5px) * 1.3) solid #2b8a65;
+}
+.matrix-cards .matrix-stage:nth-child(2)::after{border-left-color:#2862a8}
+.matrix-cards .matrix-key,.matrix-cards .matrix-detail,.matrix-cards .matrix-output{display:block}
+.matrix-cards .matrix-key{font-weight:780}
+.matrix-cards .matrix-detail,.matrix-cards .matrix-output{font-size:.91em;margin-top:3px}
+.matrix-cards .matrix-evidence{font-size:.8em;color:#325574;white-space:nowrap}
+.matrix-cards .matrix-result{font-size:1.04em;border:0;padding:0;font-weight:810}
+.matrix-cards tbody .matrix-service-heading{
+  color:#153456;background:#eaf1f9;border:0;padding:var(--matrix-band-padding,7px 12px);
+}
+.matrix-cards .matrix-code{display:inline-block;margin-right:.55em;color:#486988;font-size:.83em}
 .slide.service-diagram .body.architecture{align-content:start}
 .service-diagram .arch-figure figcaption{margin-top:18px;font-size:23px;color:var(--muted)}
 .service-diagram .dg-lane{fill:#f3f7fc;stroke:#d5e1ed}
 .service-diagram .dg-head{fill:var(--primary)}
 .service-diagram .dg-node{fill:#fff;stroke:#9cb3ca;stroke-width:1.6}
-.service-diagram .dg-service{fill:#e3eefb;stroke:#5080ae}
+.service-diagram rect.dg-service{fill:#e3eefb;stroke:#5080ae}
 .service-diagram .dg-tech{fill:#f1f5fa}
-.service-diagram .dg-payload{fill:#e9f5ef;stroke:#6e9d8b}
-.service-diagram .dg-handoff{fill:none;stroke:#28775e;stroke-width:3.2}
+.service-diagram rect.dg-payload{fill:#e9f5ef;stroke:#6e9d8b}
+.service-diagram :is(path,g).dg-handoff{fill:none;stroke:#28775e;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 .service-diagram .dg-handoff-arrow{fill:#28775e}
-.service-diagram .dg-output{fill:#edf4fb;stroke:#8aabc9}
-.service-diagram .dg-wire{fill:none;stroke:#416c95;stroke-width:2.4}
+.service-diagram rect.dg-output{fill:#edf4fb;stroke:#8aabc9}
+.service-diagram :is(path,g).dg-wire{fill:none;stroke:#416c95;stroke-width:2.4}
 .service-diagram .dg-arrow{fill:#416c95}
 .service-diagram .dg-common{fill:#e3edf8}
-.service-diagram svg text{fill:var(--primary);font-size:23px;font-weight:740}
-.service-diagram svg .dg-cell-text{font-size:21px}
+.service-diagram svg text{fill:var(--primary);font-size:var(--diagram-label,23px);font-weight:740}
+.service-diagram svg .dg-cell-text{font-size:var(--diagram-cell,21px)}
 .service-diagram svg .dg-label{fill:#fff}
-.service-diagram svg .dg-detail{font-size:22px;font-weight:540}
+.service-diagram svg .dg-detail{font-size:var(--diagram-detail,22px);font-weight:540}
+.service-diagram .dg-root{fill:var(--primary)}
+.service-diagram .dg-level-badge{fill:#fff;font-size:var(--diagram-badge,19px);font-weight:770}
+.service-diagram .dg-level-code{fill:#325e8a;font-size:var(--diagram-code,17px);font-weight:760}
+.service-diagram .dg-divider{stroke:#d2dce9;stroke-width:1}
+.service-diagram .dg-list{fill:#f8fbff;stroke:#b6cade;stroke-width:1.2}
 @media print{.plan-detail,.service-matrix,.service-diagram{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
 @media screen and (max-width:1080px){body{overflow-x:clip}#deck{transform-origin:top left}}
@@ -176,50 +207,45 @@ body{word-break:keep-all;overflow-wrap:break-word}
   <div class="pn">4</div>
 </section>
 
-<!-- 5. 서비스별 개선안. 서비스마다 이 쪽을 복제하고 문제 하나마다 행 하나를 사용합니다. -->
+<!-- 5. 서비스별 개선안. 서비스마다 행 그룹 하나, 현행 문제마다 행 하나를 사용합니다. -->
 <section class="slide" aria-labelledby="application-improvement-title">
-  <h2 id="application-improvement-title">서비스별 개선안 · 신청자료 접수</h2>
-  <div class="sub">신청서 누락을 줄이고 정정본을 접수 건에 연결합니다.</div>
+  <h2 id="application-improvement-title">서비스별 업무 개선 대응표</h2>
+  <div class="sub">신청·접수·심사를 구성하는 서비스별 현행 문제와 제공 결과</div>
   <div class="body">
-    <table class="service-matrix" aria-label="신청자료 접수 서비스의 업무별 개선 대응표">
+    <table class="service-matrix matrix-cards" aria-label="신청·접수·심사 서비스의 업무 개선 대응표">
       <colgroup><col><col><col></colgroup>
-      <thead>
-        <tr><th scope="col">AS-IS · 기존 업무와 문제</th><th scope="col">적용 방법</th><th scope="col">TO-BE · 개선 결과</th></tr>
-      </thead>
+      <thead><tr><th scope="col">AS-IS <small>현행 문제</small></th><th scope="col">적용 방법 <small>업무 절차</small></th><th scope="col">TO-BE <small>개선 결과</small></th></tr></thead>
       <tbody>
+        <tr><th class="matrix-service-heading" scope="rowgroup" colspan="3"><span class="matrix-code">L2-1</span>신청·보완 제출</th></tr>
         <tr>
-          <td><dl>
-            <div><dt>기존 업무</dt><dd>담당자가 접수된 신청서를 열어 필수 항목을 점검합니다.</dd></div>
-            <div><dt>문제</dt><dd>누락 항목을 접수 후 발견해 신청자에게 다시 제출을 요청합니다.
-              <small class="issue-evidence">근거 예시 · 접수대장의 보완 요청 기록</small></dd></div>
-          </dl></td>
-          <td><dl>
-            <dt>적용 방법</dt><dd>접수 시 필수 항목과 형식을 규칙으로 검사합니다.</dd>
-            <dt>제공 기능</dt><dd>누락 항목 표시 및 수정 안내</dd>
-          </dl></td>
-          <td><dl>
-            <dt>TO-BE</dt><dd class="matrix-result">신청자가 제출 전에 누락을 수정합니다.</dd>
-            <dt>산출물</dt><dd>항목별 검증 결과와 접수증</dd>
-          </dl></td>
+          <td class="matrix-stage"><strong class="matrix-key">제출 건 식별 곤란</strong><span class="matrix-detail">신청자명으로 제출 건 재조회 <span class="matrix-evidence">근거 · 조회 이력</span></span></td>
+          <td class="matrix-stage"><strong class="matrix-key">신청번호별 제출 등록</strong><span class="matrix-detail">신청번호와 제출자료 연결</span></td>
+          <td class="matrix-stage"><strong class="matrix-result">제출 건 즉시 조회</strong><span class="matrix-output">신청번호와 제출 이력</span></td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr><th class="matrix-service-heading" scope="rowgroup" colspan="3"><span class="matrix-code">L2-2</span>신청자료 접수·검증</th></tr>
+        <tr>
+          <td class="matrix-stage"><strong class="matrix-key">필수 항목 누락</strong><span class="matrix-detail">사후 누락 발견과 재제출 요청 <span class="matrix-evidence">근거 · 접수대장</span></span></td>
+          <td class="matrix-stage"><strong class="matrix-key">제출 전 항목 검증</strong><span class="matrix-detail">누락 위치 표시와 수정 안내</span></td>
+          <td class="matrix-stage"><strong class="matrix-result">신청자 자체 보완</strong><span class="matrix-output">항목별 검증 결과와 접수증</span></td>
         </tr>
         <tr>
-          <td><dl>
-            <div><dt>기존 업무</dt><dd>담당자가 이메일로 받은 보완 파일을 접수 기록과 대조합니다.</dd></div>
-            <div><dt>문제</dt><dd>같은 이름의 파일을 다시 받아 최종 검토 대상을 고르기 어렵습니다.
-              <small class="issue-evidence">근거 예시 · 보완 접수 이력의 동일 파일명</small></dd></div>
-            <div><dt class="unconfirmed">미확인</dt><dd class="unconfirmed">기존 접수번호 제공 범위</dd></div>
-          </dl></td>
-          <td><dl>
-            <dt>적용 방법</dt><dd>신청번호에 제출 순서와 변경 이력을 기록합니다.</dd>
-            <dt>제공 기능</dt><dd>원본·보완본 비교 및 최종본 지정</dd>
-          </dl></td>
-          <td><dl>
-            <dt>TO-BE</dt><dd class="matrix-result">담당자가 번호로 이력을 조회해 검토할 버전을 선택합니다.</dd>
-            <dt>산출물</dt><dd>버전 이력과 검토용 신청서</dd>
-          </dl></td>
+          <td class="matrix-stage"><strong class="matrix-key">보완본 식별 곤란</strong><span class="matrix-detail">같은 파일명으로 재접수 <span class="matrix-evidence">근거 · 보완 이력</span></span></td>
+          <td class="matrix-stage"><strong class="matrix-key">원본·보완본 비교</strong><span class="matrix-detail">신청번호별 제출 순서 관리</span></td>
+          <td class="matrix-stage"><strong class="matrix-result">검토 대상 버전 확인</strong><span class="matrix-output">버전 이력과 검토용 신청서</span></td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr><th class="matrix-service-heading" scope="rowgroup" colspan="3"><span class="matrix-code">L2-3</span>신청 심사·결정</th></tr>
+        <tr>
+          <td class="matrix-stage"><strong class="matrix-key">심사 근거 재확인 지연</strong><span class="matrix-detail">결정과 자료의 분산 조회 <span class="matrix-evidence">근거 · 심사대장</span></span></td>
+          <td class="matrix-stage"><strong class="matrix-key">결정과 검토본 연결</strong><span class="matrix-detail">심사 건별 참조자료 기록</span></td>
+          <td class="matrix-stage"><strong class="matrix-result">심사 사유·근거 동시 확인</strong><span class="matrix-output">심사 결과와 참조자료 목록</span></td>
         </tr>
       </tbody>
     </table>
+    <p class="unconfirmed">착수 확인 항목 · 기존 접수번호 제공 범위</p>
   </div>
   <div class="pn">5</div>
 </section>
@@ -227,12 +253,12 @@ body{word-break:keep-all;overflow-wrap:break-word}
 <!-- 6. 서비스 아키텍처. 같은 도식에 기능·기술의 관계와 인계 자료를 그립니다. -->
 <section class="slide service-diagram" aria-labelledby="service-architecture-title">
   <h2 id="service-architecture-title">서비스 아키텍처</h2>
-  <div class="sub">서비스별 기능과 적용 기술을 연결하고, 신청자료가 검증과 심사로 전달되는 경로를 보여줍니다.</div>
+  <div class="sub">업무영역·서비스·제공 기능의 계층과 신청자료의 검증·심사 인계 경로</div>
   <div class="body architecture">
     <figure class="arch-figure">
-      <svg viewBox="0 0 920 792" role="img" aria-labelledby="service-flow-title service-flow-desc">
+      <svg viewBox="0 0 920 868" role="img" aria-labelledby="service-flow-title service-flow-desc">
         <title id="service-flow-title">신청·검증·심사 서비스의 제공 기능, 적용 기술과 자료 인계</title>
-        <desc id="service-flow-desc">각 행에서 서비스가 제공 기능과 적용 기술로 연결됩니다. 신청서와 보완본은 접수·검증으로, 검토용 신청서와 제출 이력은 심사로 전달됩니다. 심사 담당자는 결과와 처리 이력을 제공합니다.</desc>
+        <desc id="service-flow-desc">L1 신청 업무영역 아래 L2 서비스와 L3 제공 기능의 구성. 신청서·보완본의 접수·검증 인계, 검토용 신청서·제출 이력의 심사 인계와 기능별 적용 기술.</desc>
         <defs>
           <marker id="service-flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path class="dg-arrow" d="M0 0 L10 5 L0 10 Z"/>
@@ -242,13 +268,18 @@ body{word-break:keep-all;overflow-wrap:break-word}
           </marker>
         </defs>
 
+        <rect class="dg-root" x="20" y="4" width="884" height="50" rx="8"/>
+        <text class="dg-level-badge" x="34" y="35">L1 업무영역</text>
+        <text class="dg-label" x="175" y="36">신청·접수·심사 업무</text>
+        <path class="dg-wire" d="M326 54 V80" marker-end="url(#service-flow-arrow)"/>
+        <g transform="translate(0 76)">
         <rect class="dg-head" x="20" y="4" width="188" height="44" rx="8"/>
         <rect class="dg-head" x="240" y="4" width="172" height="44" rx="8"/>
         <rect class="dg-head" x="444" y="4" width="192" height="44" rx="8"/>
         <rect class="dg-head" x="668" y="4" width="236" height="44" rx="8"/>
         <text class="dg-label" x="32" y="34">자료 인계</text>
-        <text class="dg-label" x="252" y="34">서비스</text>
-        <text class="dg-label" x="456" y="34">제공 기능</text>
+        <text class="dg-label" x="252" y="34">L2 서비스</text>
+        <text class="dg-label" x="456" y="34">L3 제공 기능</text>
         <text class="dg-label" x="680" y="34">적용 기술</text>
 
         <rect class="dg-lane" x="232" y="60" width="680" height="172" rx="8"/>
@@ -380,8 +411,9 @@ body{word-break:keep-all;overflow-wrap:break-word}
         <text class="dg-detail" x="80" y="775">기능·기술 연결</text>
         <path class="dg-handoff" d="M276 768 H320" marker-end="url(#service-handoff-arrow)"/>
         <text class="dg-detail" x="332" y="775">자료 인계·결과 제공</text>
+        </g>
       </svg>
-      <figcaption>그림 1. 서비스 → 제공 기능 → 적용 기술의 연결과 서비스 사이의 자료 인계</figcaption>
+      <figcaption>그림 1. L1 업무영역 → L2 서비스 → L3 제공 기능 및 자료 인계</figcaption>
     </figure>
   </div>
   <div class="pn">6</div>
